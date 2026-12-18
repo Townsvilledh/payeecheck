@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayeeCheck — never guess where money is going</title>
+<meta name="description" content="Offline, no-keys validator for crypto payment destinations: Bitcoin, EVM, Solana, TRON, Stellar and their payment URIs.">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Payee<span>Check</span></h1>
+    <p class="tagline">Never guess where money is going.</p>
+    <p class="sub">Paste a crypto payment destination — an address or a
+    <code>bitcoin:</code> / <code>ethereum:</code> / <code>solana:</code> URI —
+    and get a verdict with reasons. Everything runs in this tab, offline.
+    No keys, no network, no account. Ambiguous input is reported as
+    ambiguous, never silently “fixed”.</p>
+  </header>
+
+  <section class="card">
+    <label for="destination">Destination to check</label>
+    <textarea id="destination" rows="3" spellcheck="false"
+      placeholder="bc1q… / 0x… / T… / G… / bitcoin:…?amount=…"></textarea>
+
+    <label for="intended">Intended destination (optional, for clipboard-poisoning comparison)</label>
+    <textarea id="intended" rows="2" spellcheck="false"
+      placeholder="The address you meant to copy, from a trusted source"></textarea>
+
+    <div class="row">
+      <label class="inline" for="expect">Expect
+        <select id="expect">
+          <option value="">any family</option>
+          <option value="bitcoin">Bitcoin</option>
+          <option value="evm">EVM</option>
+          <option value="solana">Solana</option>
+          <option value="tron">TRON</option>
+          <option value="stellar">Stellar</option>
+        </select>
+      </label>
+      <button id="check" type="button">Check destination</button>
+    </div>
+
+    <div class="examples">
+      <span>Try:</span>
+      <button type="button" data-example="bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4">valid segwit</button>
+      <button type="button" data-example="0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe">EIP-55 checksum</button>
+      <button type="button" data-example="bitcoin:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa?amount=0.001&amp;label=invoice">BIP-21 URI</button>
+      <button type="button" data-example="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNb">one character wrong</button>
+    </div>
+  </section>
+
+  <section id="result" class="card" hidden aria-live="polite"></section>
+
+  <footer>
+    <p>PayeeCheck verifies <em>format and checksums</em>. It cannot know
+    whether an address belongs to the person you think it does, whether it
+    has ever been used, or what a contract will do with funds — those need
+    a trusted source and, for contracts, reading the contract. CLI and
+    tests: <a href="https://github.com/Townsvilledh/payeecheck">github.com/Townsvilledh/payeecheck</a></p>
+  </footer>
+</main>
+<script type="module" src="web/app.js"></script>
+</body>
+</html>
